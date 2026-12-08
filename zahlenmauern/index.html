@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaß an Zahlenmauern</title>
+<meta name="claude:search" content="Ein interaktives Arbeitsblatt mit Zahlenmauern zu fünf Aufgaben: gleiche Zahlen, aufeinanderfolgende Zahlen, gerade und ungerade Zahlen, vierstöckige Mauern und eigene Aufgaben. Man trägt Zahlen in Ziegelsteine ein, prüft die Summen und blendet Lösungen und Erklärungen ein. Rote Ziegel auf hellem Grund, wie ein Mathe-Arbeitsblatt für die Grundschule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundliches, klares Arbeitsblatt zum Ausprobieren
+   IDEA: eine echte Ziegelmauer – jeder Stein ist die Summe der zwei Steine darunter
+   PICTURE: die Mauern selbst, groß, mit Ziegelfarbe und Fugen
+   COLOUR and TYPE: Weiß, Ziegelrot #c4472f, Fugengrau, Kreidegelb als Akzent; Fredoka + Nunito
+   LAYOUT: eine Spalte, jede Aufgabe ein Band mit Text links/oben und Mauern daneben */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#2a211d,#f3ece6);--soft:light-dark(#6d5f57,#b7a99f);
+--brick:light-dark(#c4472f,#b4432d);--brick2:light-dark(#a83a25,#8f3321);--base:light-dark(#f4d9cf,#3a2620);--mortar:light-dark(#e9e2dc,#2a2320);
+--ok:light-dark(#1f8a4c,#4fd08a);--bad:light-dark(#c81e1e,#ff7a7a);--hl:light-dark(#ffd84d,#e6b800);--band:light-dark(#faf5f2,#1c1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band:nth-of-type(even){background:var(--band)}
+.wrap{max-width:1140px;margin:0 auto}
+header.band{background:var(--brick);color:#fff;padding-bottom:clamp(24px,3vw,40px)}
+header p{max-width:62ch;margin:.2em 0 0;font-size:18px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.task p{margin:.3em 0 .8em;max-width:60ch}.num{color:var(--brick);margin-right:.25em}
+.walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 16px;justify-items:center}
+.wall{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:10px}
+.cap{font-size:14px;color:var(--soft);margin-top:4px;text-align:center}
+.row{display:flex;gap:4px}
+.b{width:62px;height:44px;border:0;border-radius:5px;background:var(--brick);color:#fff;font:600 19px Fredoka,sans-serif;text-align:center;
+box-shadow:inset 0 -4px 0 var(--brick2),0 2px 0 var(--mortar);padding:0}
+.b.base{background:var(--base);color:var(--ink);box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--base),#000 14%)}
+.b.top{outline:3px solid var(--hl);outline-offset:1px}
+.b::placeholder{color:#ffffff88}
+.b.ok{box-shadow:inset 0 -4px 0 var(--ok),0 0 0 2px var(--ok)}.b.bad{box-shadow:inset 0 -4px 0 var(--bad),0 0 0 2px var(--bad)}
+.b:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w4 .b{width:56px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--brick);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--brick);color:#fff}button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+details{margin-top:14px;border-left:4px solid var(--hl);padding:4px 0 4px 14px}summary{cursor:pointer;font-weight:700;min-height:32px}
+details p,details li{font-size:16px}
+.par[hidden]{display:none}.par{font-size:13px;display:block;color:var(--soft);text-align:center}
+table{border-collapse:collapse;font-size:15px;margin-top:8px}td,th{padding:4px 10px;border-bottom:1px solid var(--mortar);text-align:center}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.task{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.b{width:50px;height:40px;font-size:17px}.w4 .b{width:44px}}
+@media print{header.band{background:none;color:#000}.btns,details{display:none}.band{padding:16px;break-inside:avoid}}
+@media(prefers-reduced-motion:no-preference){.b{transition:box-shadow .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Spaß an Zahlenmauern?</h1>
+<p>Jeder Stein ist die Summe der beiden Steine direkt darunter. Die helle untere Reihe können Sie frei ändern, die roten Steine rechnen Sie selbst aus. Grün heißt richtig, rot heißt nochmal nachrechnen. Der gelb umrandete Stein ist der Zielstein.</p>
+</div></header>
+
+<section class="band"><div class="wrap task">
+<div><h2><span class="num">1.</span>Dreimal dieselbe Zahl</h2>
+<p>Verwenden Sie in der unteren Reihe dreimal dieselbe Zahl, also z. B. 2, 2, 2 oder 3, 3, 3. Welche Zahl ergibt sich jeweils im Zielstein? In welchem Zusammenhang steht sie zu der unten verwendeten Ausgangszahl? Können Sie diesen Zusammenhang erklären?</p>
+<details><summary>Lösung und Erklärung</summary>
+<p>2, 2, 2 → 8 · 3, 3, 3 → 12 · 5, 5, 5 → 20. Der Zielstein ist immer das <b>Vierfache</b> der Ausgangszahl.</p>
+<p>Warum: Mit a, b, c unten steht im Zielstein a + 2b + c, denn der mittlere Stein wird zweimal gezählt. Bei a = b = c = n ergibt das n + 2n + n = 4n.</p></details></div>
+<div class="walls" data-set="1"></div>
+</div></section>
+
+<section class="band"><div class="wrap task">
+<div><h2><span class="num">2.</span>Drei aufeinanderfolgende Zahlen</h2>
+<p>Nehmen Sie drei aufeinanderfolgende Zahlen, z. B. 2, 3, 4 oder 7, 8, 9. Welche Zahl ergibt sich jeweils als Zielzahl? Welche Zusammenhänge zu den unten verwendeten Ausgangszahlen können Sie feststellen? Können Sie die Auffälligkeiten erklären?</p>
+<details><summary>Lösung und Erklärung</summary>
+<p>2, 3, 4 → 12 · 7, 8, 9 → 32 · 4, 5, 6 → 20. Die Zielzahl ist das <b>Vierfache der mittleren Zahl</b> und damit immer durch 4 teilbar. Zum Vergleich: Die Summe der drei Zahlen ist 3 · Mitte, die Zielzahl 4 · Mitte.</p>
+<p>Warum: Mit (n − 1), n, (n + 1) unten ergibt a + 2b + c = (n − 1) + 2n + (n + 1) = 4n. Das −1 und +1 heben sich auf. Auch 4, 3, 2 (absteigend) liefert dasselbe.</p></details></div>
+<div class="walls" data-set="2"></div>
+</div></section>
+
+<section class="band"><div class="wrap task">
+<div><h2><span class="num">3.</span>Gerade und ungerade</h2>
+<p>Welche Möglichkeiten gibt es, gerade und ungerade Zahlen in der unteren Reihe so anzuordnen, dass eine gerade Zahl im Zielstein entsteht? Probieren Sie es in den Mauern aus.</p>
+<details><summary>Lösung und Erklärung</summary>
+<p>Es gibt 8 Muster (g = gerade, u = ungerade). Gerade wird der Zielstein genau dann, wenn die <b>beiden äußeren Zahlen gleich sind in ihrer Art</b> – beide gerade oder beide ungerade. Die mittlere Zahl ist egal.</p>
+<table><tr><th>unten</th><th>Ziel</th><th>unten</th><th>Ziel</th></tr>
+<tr><td>g g g</td><td>gerade</td><td>u g u</td><td>gerade</td></tr>
+<tr><td>g u g</td><td>gerade</td><td>u u u</td><td>gerade</td></tr>
+<tr><td>g g u</td><td>ungerade</td><td>u g g</td><td>ungerade</td></tr>
+<tr><td>g u u</td><td>ungerade</td><td>u u g</td><td>ungerade</td></tr></table>
+<p>Warum: Ziel = a + 2b + c. 2b ist immer gerade, also entscheidet nur a + c.</p></details></div>
+<div class="walls" data-set="3"></div>
+</div></section>
+
+<section class="band"><div class="wrap task">
+<div><h2><span class="num">4.</span>Vierstöckige Mauern</h2>
+<p>Wie wirkt es sich bei vierstöckigen Mauern aus, wenn Sie einen der vier unteren Steine um 1 erhöhen? Wie müssen Sie hier vier Zahlen anordnen, um das größte Resultat zu erhalten? Warum?</p>
+<details><summary>Lösung und Erklärung</summary>
+<p>Mit a, b, c, d unten steht im Zielstein <b>a + 3b + 3c + d</b>. Erhöht man einen äußeren Stein um 1, steigt das Ziel um 1; erhöht man einen inneren Stein um 1, steigt es um 3.</p>
+<p>Größtes Resultat: die zwei größten Zahlen in die Mitte, die zwei kleinsten nach außen. Mit 1, 2, 3, 4: z. B. 1, 4, 3, 2 → 1 + 12 + 9 + 2 = 24 (kleinstes: 3, 1, 2, 4 → 16).</p>
+<p>Warum: Die mittleren Steine erreichen den Zielstein auf je drei Wegen, die äußeren nur auf einem.</p></details></div>
+<div class="walls" data-set="4"></div>
+</div></section>
+
+<section class="band"><div class="wrap task">
+<div><h2><span class="num">5.</span>Eigene Aufgaben</h2>
+<p>Erfinden Sie selbst entsprechende Aufgaben! Tragen Sie unten eigene Zahlen ein. Ideen: Was passiert bei fünf Stöcken? Welche Zahlen ergeben genau 100 im Zielstein? Kann man von oben nach unten rechnen, wenn nur der Zielstein und zwei Steine bekannt sind?</p>
+<div class="btns"><button id="add3">+ Mauer mit 3 Stöcken</button><button id="add4">+ Mauer mit 4 Stöcken</button><button id="add5">+ Mauer mit 5 Stöcken</button></div></div>
+<div class="walls" data-set="5"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Nach dem Aufgabenblatt „Zum Ausprobieren: Spaß an Zahlenmauern?“. Die Mauern drucken ohne Knöpfe und Lösungen.</div></footer>
+
+<script>
+{
+const sets={
+ 1:[[2,2,2],[3,3,3],[5,5,5],['','','']],
+ 2:[[2,3,4],[7,8,9],[4,5,6],['','','']],
+ 3:[[2,4,6],[3,4,5],[2,3,5],['','','']],
+ 4:[[1,2,3,4],[1,3,3,4],[2,2,3,4],['','','','']],
+ 5:[['','','']]
+};
+const caps={1:['2, 2, 2','3, 3, 3','5, 5, 5','eigene Zahl'],2:['2, 3, 4','7, 8, 9','4, 5, 6','eigene Folge'],3:['g g g','u g u','g u u','eigenes Muster'],4:['Ausgangsmauer','b um 1 erhöht','a um 1 erhöht','größtes Resultat?']};
+const num=v=>v===''||isNaN(+v)?null:+v;
+
+function make(host,base,cap){
+ const n=base.length,w=document.createElement('div');
+ w.className='wall'+(n>=4?' w4':'');
+ const rows=[];
+ for(let lvl=1;lvl<=n;lvl++){
+  const r=document.createElement('div');r.className='row';const cells=[];
+  for(let i=0;i<lvl;i++){
+   const inp=document.createElement('input');inp.className='b'+(lvl===n?' base':'')+(lvl===1?' top':'');
+   inp.inputMode='numeric';inp.autocomplete='off';
+   inp.setAttribute('aria-label',lvl===n?'Ausgangszahl '+(i+1):lvl===1?'Zielstein':'Stein Reihe '+lvl+', Nr. '+(i+1));
+   if(lvl===n)inp.value=base[i];
+   r.appendChild(inp);cells.push(inp)}
+  w.appendChild(r);rows.push(cells)}
+ const par=document.createElement('span');par.className='par';
+ const c=document.createElement('div');c.className='cap';c.textContent=cap||'';
+ const bt=document.createElement('div');bt.className='btns';bt.style.justifyContent='center';
+ const sol=document.createElement('button');sol.textContent='Lösung';sol.className='main';
+ const clr=document.createElement('button');clr.textContent='Leeren';
+ bt.append(sol,clr);w.append(par,c,bt);host.appendChild(w);
+ const compute=()=>{const v=rows.map(r=>r.map(()=>null));v[n-1]=rows[n-1].map(x=>num(x.value));
+  for(let l=n-2;l>=0;l--)for(let i=0;i<=l;i++){const a=v[l+1][i],b=v[l+1][i+1];v[l][i]=a==null||b==null?null:a+b}return v};
+ const check=()=>{const v=compute();
+  for(let l=0;l<n-1;l++)rows[l].forEach((x,i)=>{x.classList.remove('ok','bad');const u=num(x.value);if(u==null||v[l][i]==null)return;x.classList.add(u===v[l][i]?'ok':'bad')});
+  const t=v[0][0];par.textContent=t==null?'':'Zielstein '+(t%2===0?'gerade':'ungerade');
+  par.hidden=host.dataset.set!=='3'};
+ w.addEventListener('input',check);
+ sol.addEventListener('click',()=>{const v=compute();for(let l=0;l<n-1;l++)rows[l].forEach((x,i)=>{x.value=v[l][i]??''});check()});
+ clr.addEventListener('click',()=>{for(let l=0;l<n-1;l++)rows[l].forEach(x=>x.value='');check()});
+ check();
+}
+document.querySelectorAll('.walls').forEach(h=>sets[h.dataset.set].forEach((b,i)=>make(h,b,(caps[h.dataset.set]||[])[i])));
+const five=document.querySelector('[data-set="5"]');
+[3,4,5].forEach(k=>document.getElementById('add'+k).addEventListener('click',()=>make(five,Array(k).fill(''),k+' Stöcke')));
+}
+</script>
+</body>
+</html>
